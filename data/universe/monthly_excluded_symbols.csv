@@ -1,19 +1,32 @@
-symbol,yahoo_symbol,name,reason,avg_dollar_volume_30d_usd,valid_days
-BATRA,BATRA,"Atlanta Braves Holdings, Inc. - Series A Common Stock",avg_dollar_volume_30d_below_15m_usd,2904263.92,43
-DOO,DOO,BRP Inc. - Common Subordinate Voting Shares,avg_dollar_volume_30d_below_15m_usd,9488177.19,43
-EE,EE,"Excelerate Energy, Inc. Class A Common Stock",avg_dollar_volume_30d_below_15m_usd,13309473.23,43
-ENLT,ENLT,Enlight Renewable Energy Ltd. - Ordinary Shares,avg_dollar_volume_30d_below_15m_usd,12377478.84,43
-FG,FG,"F&G Annuities & Life, Inc. Common Stock",avg_dollar_volume_30d_below_15m_usd,14505762.89,43
-GEF.B,GEF-B,"Greif, Inc. Corporation Class B Common Stock",avg_dollar_volume_30d_below_15m_usd,10203317.79,43
-NNI,NNI,"Nelnet, Inc. Common Stock",avg_dollar_volume_30d_below_15m_usd,14620621.77,43
-PINC,PINC,PGIM Securitized Income ETF,avg_dollar_volume_30d_below_15m_usd,17589.09,43
-PRK,PRK,Park National Corporation Common Stock,avg_dollar_volume_30d_below_15m_usd,14966038.18,43
-PSO,PSO,"Pearson, Plc Common Stock",avg_dollar_volume_30d_below_15m_usd,11723264.69,43
-RUSHB,RUSHB,"Rush Enterprises, Inc. - Class B Common Stock",avg_dollar_volume_30d_below_15m_usd,4932803.66,43
-TAP.A,TAP-A,Molson Coors Beverage Company Class A Common Stock,avg_dollar_volume_30d_below_15m_usd,45134.3,42
-TFSL,TFSL,TFS Financial Corporation - Common Stock,avg_dollar_volume_30d_below_15m_usd,12256370.7,43
-TGS,TGS,Transportadora de Gas del Sur SA TGS Common Stock,avg_dollar_volume_30d_below_15m_usd,6037178.45,43
-TXR,TXR,Torex Resources Inc. Common Shares,avg_dollar_volume_30d_below_15m_usd,2605876.67,43
-UHAL,UHAL,U-Haul Holding Company Common Stock,avg_dollar_volume_30d_below_15m_usd,8449952.66,43
-WFG,WFG,West Fraser Timber Co. Ltd Common stock,avg_dollar_volume_30d_below_15m_usd,11223658.24,43
-WSO.B,WSO-B,"Watsco, Inc. Class B Common Stock",avg_dollar_volume_30d_below_15m_usd,7091.57,43
+symbol,yahoo_symbol,name,reason,avg_dollar_volume_30d_usd,valid_days,last_bar_date,detail
+AAUC,AAUC,Allied Gold Corporation Common Shares,avg_dollar_volume_below_15m,10214998.32,30,2026-12-11,adv30d=10214998 < 15000000
+AKO.A,AKO-A,Embotelladora Andina S.A. Common Stock,avg_dollar_volume_below_15m,27697.9,30,2026-12-11,adv30d=27698 < 15000000
+AKO.B,AKO-B,Embotelladora Andina S.A. Common Stock,avg_dollar_volume_below_15m,132327.33,30,2026-12-11,adv30d=132327 < 15000000
+BATRA,BATRA,"Atlanta Braves Holdings, Inc. - Series A Common Stock",avg_dollar_volume_below_15m,3560431.25,30,2026-12-11,adv30d=3560431 < 15000000
+BBUC,BBUC,Brookfield Business Corporation Class A Subordinate Voting Shares,avg_dollar_volume_below_15m,11831593.29,30,2026-12-11,adv30d=11831593 < 15000000
+BF.A,BF-A,Brown Forman Inc Class A Common Stock,avg_dollar_volume_below_15m,4085811.78,30,2026-12-11,adv30d=4085812 < 15000000
+BIO.B,BIO-B,"Bio-Rad Laboratories, Inc. Class B  Common Stock",avg_dollar_volume_below_15m,2599.87,30,2026-12-11,adv30d=2600 < 15000000
+BLCO,BLCO,Bausch + Lomb Corporation Common Shares,avg_dollar_volume_below_15m,13396706.32,30,2026-12-11,adv30d=13396706 < 15000000
+BWLP,BWLP,BW LPG Limited Common Shares,avg_dollar_volume_below_15m,12903211.31,30,2026-12-11,adv30d=12903211 < 15000000
+CAAP,CAAP,Corporacion America Airports SA Common Shares,avg_dollar_volume_below_15m,6373894.97,30,2026-12-11,adv30d=6373895 < 15000000
+DOO,DOO,BRP Inc. - Common Subordinate Voting Shares,avg_dollar_volume_below_15m,13533276.4,30,2026-12-11,adv30d=13533276 < 15000000
+EE,EE,"Excelerate Energy, Inc. Class A Common Stock",avg_dollar_volume_below_15m,13608246.9,30,2026-12-11,adv30d=13608247 < 15000000
+ENLT,ENLT,Enlight Renewable Energy Ltd. - Ordinary Shares,avg_dollar_volume_below_15m,12611589.04,30,2026-12-11,adv30d=12611589 < 15000000
+FIZZ,FIZZ,National Beverage Corp. - Common Stock,avg_dollar_volume_below_15m,12449591.95,30,2026-12-11,adv30d=12449592 < 15000000
+GEF.B,GEF-B,"Greif, Inc. Corporation Class B Common Stock",avg_dollar_volume_below_15m,9129760.08,30,2026-12-11,adv30d=9129760 < 15000000
+IFS,IFS,Intercorp Financial Services Inc. Common Shares,avg_dollar_volume_below_15m,10982940.8,30,2026-12-11,adv30d=10982941 < 15000000
+LBTYB,LBTYB,Liberty Global Ltd. - Class B Common Shares,avg_dollar_volume_below_15m,88694.2,30,2026-12-11,adv30d=88694 < 15000000
+LEN.B,LEN-B,Lennar Corporation Class B,avg_dollar_volume_below_15m,8756507.01,30,2026-12-11,adv30d=8756507 < 15000000
+MAAS,MAAS,Maase Inc. - Class A Ordinary Shares,avg_dollar_volume_below_15m,807606.63,30,2026-12-11,adv30d=807607 < 15000000
+MOG.B,MOG-B,Moog Inc. Class B Common Stock,avg_dollar_volume_below_15m,48170.03,30,2026-12-11,adv30d=48170 < 15000000
+NNI,NNI,"Nelnet, Inc. Common Stock",avg_dollar_volume_below_15m,13066600.15,30,2026-12-11,adv30d=13066600 < 15000000
+PSO,PSO,"Pearson, Plc Common Stock",avg_dollar_volume_below_15m,12909824.67,30,2026-12-11,adv30d=12909825 < 15000000
+RUSHB,RUSHB,"Rush Enterprises, Inc. - Class B Common Stock",avg_dollar_volume_below_15m,5185549.3,30,2026-12-11,adv30d=5185549 < 15000000
+TAP.A,TAP-A,Molson Coors Beverage Company Class A Common Stock,avg_dollar_volume_below_15m,28682.2,30,2026-12-11,adv30d=28682 < 15000000
+TFSL,TFSL,TFS Financial Corporation - Common Stock,avg_dollar_volume_below_15m,14254007.49,30,2026-12-11,adv30d=14254007 < 15000000
+TGS,TGS,Transportadora de Gas del Sur SA TGS Common Stock,avg_dollar_volume_below_15m,5852045.17,30,2026-12-11,adv30d=5852045 < 15000000
+TXR,TXR,Torex Resources Inc. Common Shares,avg_dollar_volume_below_15m,3487954.01,30,2026-12-11,adv30d=3487954 < 15000000
+UHAL,UHAL,U-Haul Holding Company Common Stock,avg_dollar_volume_below_15m,8774043.97,30,2026-12-11,adv30d=8774044 < 15000000
+WFG,WFG,West Fraser Timber Co. Ltd Common stock,avg_dollar_volume_below_15m,10868307.51,30,2026-12-11,adv30d=10868308 < 15000000
+WSO.B,WSO-B,"Watsco, Inc. Class B Common Stock",avg_dollar_volume_below_15m,19274.8,30,2026-12-11,adv30d=19275 < 15000000
+OGN,OGN,Organon & Co. Common Stock ,insufficient_bars,34530633.56,1,2026-12-10,valid_days=1 < 15

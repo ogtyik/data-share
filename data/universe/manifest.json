@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-01T18:58:05.986826+00:00",
+  "updated_at_utc": "2026-12-14T09:52:28.848812+00:00",
   "sources": {
     "nasdaqlisted": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
     "otherlisted": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
@@ -7,72 +7,112 @@
   },
   "rules": {
     "universe_filter": "Nasdaq Trader regular securities + Yahoo-friendly filter",
-    "pre_scan_generated_exclusions": "30日平均成交額 < 1500萬美元，或 Yahoo 對不到 / 可能已退市 / 未上市代號",
+    "pre_scan_generated_exclusions": "市值/股价门槛、30日平均成交額、bar 新鲜度、最少有效天数、取数失败",
     "market_cap_threshold_usd": 3000000000,
-    "price_threshold_usd": 12.0
+    "price_threshold_usd": 12.0,
+    "min_avg_dollar_volume_30d_usd": 15000000,
+    "etf_include": false,
+    "thresholds_source": "config/universe.yaml"
   },
   "counts": {
-    "symbols": 912,
-    "generated_exclusions": 18,
-    "smallcap_symbols": 18,
-    "missing_symbols": 0
+    "raw_symbols": 13316,
+    "regular_securities": 10595,
+    "etf_excluded": 5817,
+    "market_gate_total": 4778,
+    "market_gate_kept": 1465,
+    "market_cap_below": 3225,
+    "price_below": 64,
+    "quote_missing": 24,
+    "quote_error": 0,
+    "avg_dollar_volume_below_15m": 30,
+    "stale_bars": 0,
+    "insufficient_bars": 1,
+    "download_missing_confirmed": 0,
+    "manual_exclusion": 0,
+    "download_missing_pending": 0,
+    "quote_pending": 24,
+    "tradeable": 1434,
+    "generated_exclusions": 31
   },
   "updater": {
     "mode": "matrix_prepare_shard_aggregate",
     "shard_count": 4,
+    "shard_assignment": "round_robin",
     "period": "2mo",
-    "batch": 80,
     "shards": [
       {
         "shard_index": 1,
-        "symbols": 187,
-        "generated_symbols": 3,
-        "missing_symbols": 0
+        "symbols": 1195,
+        "gate_kept": 362,
+        "tradeable": 357,
+        "excluded": 5,
+        "missing": 0
       },
       {
         "shard_index": 2,
-        "symbols": 163,
-        "generated_symbols": 2,
-        "missing_symbols": 0
+        "symbols": 1195,
+        "gate_kept": 386,
+        "tradeable": 375,
+        "excluded": 11,
+        "missing": 0
       },
       {
         "shard_index": 3,
-        "symbols": 191,
-        "generated_symbols": 3,
-        "missing_symbols": 0
+        "symbols": 1194,
+        "gate_kept": 362,
+        "tradeable": 352,
+        "excluded": 10,
+        "missing": 0
       },
       {
         "shard_index": 4,
-        "symbols": 371,
-        "generated_symbols": 10,
-        "missing_symbols": 0
+        "symbols": 1194,
+        "gate_kept": 355,
+        "tradeable": 350,
+        "excluded": 5,
+        "missing": 0
       }
-    ]
+    ],
+    "last_bar_date_max": "2026-12-11",
+    "pending_missing": 0,
+    "quote_pending": 24
   },
   "files": {
     "nasdaqlisted.txt": {
-      "sha256": "1266be7f1b597e6f3fd2342c2becf9f88b7238358e42158e13919e514ab4e086",
-      "bytes": 342108
+      "sha256": "849dcfa4c8571f9e09b70521a1285452e6dd930df614f914cee75699e02dcc71",
+      "bytes": 341258
     },
     "otherlisted.txt": {
-      "sha256": "10c8cf36e1e56903bb23e899577a8a719de6a2077f41bb3497ff5dce8fb31c30",
-      "bytes": 537258
+      "sha256": "8375a03acdeb2da6554fb14c80cc4ca43fb0b8eceb8cb79591eea085ffecac6d",
+      "bytes": 538477
     },
     "us_symbols.csv": {
-      "sha256": "d1313f1cc3af4b991e19542f8b64e6ab3c12937c27db611adf93434f09f6f3d9",
-      "bytes": 60209
+      "sha256": "83d8f5464489a025682f9a12a84b9717f56d878f04cb36cc4bbefa9581287d70",
+      "bytes": 94611
     },
     "monthly_excluded_symbols.json": {
-      "sha256": "1c8e672b7243b50ac5dd57ed4ee1ce55ca66371542b26a574aa860a710727534",
-      "bytes": 5404
+      "sha256": "6771a80af68542700c7da4c80689ce2b993dfe5e2d78c2a8d923a1d6366b0f1d",
+      "bytes": 11525
     },
     "monthly_excluded_symbols.csv": {
-      "sha256": "b9f76464a91e7629fdc9754cac6b7693c7e0c725b2739a3aa8f37cd54280044c",
-      "bytes": 1881
+      "sha256": "78304ddf21b65c40189d5690f4851499a852ae28ac2c3b03345a9d5404828b8f",
+      "bytes": 4096
     },
     "monthly_excluded_symbols.txt": {
-      "sha256": "4261135a20487d2d5e3a131f1f8d568fc2089f05a4005986042ce33ba618ae9b",
-      "bytes": 84
+      "sha256": "d7622ee8fab877f578b347388c3dc10409a58c4033e785f177bb50f2ad76334f",
+      "bytes": 156
+    },
+    "filter_decisions.csv": {
+      "sha256": "d8c3686728b6b93040770340aac60008617facffa6bc7e39abca9e749973fdf4",
+      "bytes": 573014
+    },
+    "etf_excluded.txt": {
+      "sha256": "cef97c6dc40517ef98974aa8b051158c01963892d2c2d19df466e8a697481cf4",
+      "bytes": 28187
+    },
+    "pending_missing.json": {
+      "sha256": "bd2410b18838190f9d856f96746c56a760cbe9f2cd76c2e03bd64dda61b15100",
+      "bytes": 4475
     }
   }
 }
