@@ -1,29 +1,68 @@
 {
-  "updated_at_utc": "2026-12-01T18:58:05.985495+00:00",
+  "updated_at_utc": "2026-12-14T09:52:28.845387+00:00",
   "thresholds": {
-    "smallcap_avg_dollar_volume_30d_usd": 15000000,
-    "market_data_period": "2mo",
-    "market_data_batch": 80,
     "min_market_cap_usd": 3000000000,
-    "min_price_usd": 12.0
+    "min_price_usd": 12.0,
+    "min_avg_dollar_volume_30d_usd": 15000000,
+    "min_valid_days": 15,
+    "max_bar_age_days": 7,
+    "etf_include": false,
+    "market_data_period": "2mo"
   },
   "counts": {
-    "symbols": 912,
-    "smallcap_symbols": 18,
-    "missing_symbols": 0,
-    "generated_symbols": 18,
-    "manual_exclusions": 0
+    "raw_symbols": 13316,
+    "regular_securities": 10595,
+    "etf_excluded": 5817,
+    "market_gate_total": 4778,
+    "market_gate_kept": 1465,
+    "market_cap_below": 3225,
+    "price_below": 64,
+    "quote_missing": 24,
+    "quote_error": 0,
+    "avg_dollar_volume_below_15m": 30,
+    "stale_bars": 0,
+    "insufficient_bars": 1,
+    "download_missing_confirmed": 0,
+    "manual_exclusion": 0,
+    "download_missing_pending": 0,
+    "quote_pending": 24,
+    "tradeable": 1434,
+    "generated_exclusions": 31
+  },
+  "by_reason": {
+    "market_cap_below": 0,
+    "price_below": 0,
+    "quote_missing": 0,
+    "quote_error": 0,
+    "avg_dollar_volume_below_15m": 30,
+    "stale_bars": 0,
+    "insufficient_bars": 1,
+    "download_missing_confirmed": 0,
+    "manual_exclusion": 0
   },
   "generated_symbols": [
+    "AAUC",
+    "AKO.A",
+    "AKO.B",
     "BATRA",
+    "BBUC",
+    "BF.A",
+    "BIO.B",
+    "BLCO",
+    "BWLP",
+    "CAAP",
     "DOO",
     "EE",
     "ENLT",
-    "FG",
+    "FIZZ",
     "GEF.B",
+    "IFS",
+    "LBTYB",
+    "LEN.B",
+    "MAAS",
+    "MOG.B",
     "NNI",
-    "PINC",
-    "PRK",
+    "OGN",
     "PSO",
     "RUSHB",
     "TAP.A",
@@ -34,171 +73,316 @@
     "WFG",
     "WSO.B"
   ],
-  "smallcap_symbols": [
-    "BATRA",
-    "DOO",
-    "EE",
-    "ENLT",
-    "FG",
-    "GEF.B",
-    "NNI",
-    "PINC",
-    "PRK",
-    "PSO",
-    "RUSHB",
-    "TAP.A",
-    "TFSL",
-    "TGS",
-    "TXR",
-    "UHAL",
-    "WFG",
-    "WSO.B"
-  ],
-  "missing_symbols": [],
   "rows": [
+    {
+      "symbol": "AAUC",
+      "yahoo_symbol": "AAUC",
+      "name": "Allied Gold Corporation Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 10214998.32,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=10214998 < 15000000"
+    },
+    {
+      "symbol": "AKO.A",
+      "yahoo_symbol": "AKO-A",
+      "name": "Embotelladora Andina S.A. Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 27697.9,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=27698 < 15000000"
+    },
+    {
+      "symbol": "AKO.B",
+      "yahoo_symbol": "AKO-B",
+      "name": "Embotelladora Andina S.A. Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 132327.33,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=132327 < 15000000"
+    },
     {
       "symbol": "BATRA",
       "yahoo_symbol": "BATRA",
       "name": "Atlanta Braves Holdings, Inc. - Series A Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 2904263.92,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 3560431.25,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=3560431 < 15000000"
+    },
+    {
+      "symbol": "BBUC",
+      "yahoo_symbol": "BBUC",
+      "name": "Brookfield Business Corporation Class A Subordinate Voting Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 11831593.29,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=11831593 < 15000000"
+    },
+    {
+      "symbol": "BF.A",
+      "yahoo_symbol": "BF-A",
+      "name": "Brown Forman Inc Class A Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 4085811.78,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=4085812 < 15000000"
+    },
+    {
+      "symbol": "BIO.B",
+      "yahoo_symbol": "BIO-B",
+      "name": "Bio-Rad Laboratories, Inc. Class B  Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 2599.87,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=2600 < 15000000"
+    },
+    {
+      "symbol": "BLCO",
+      "yahoo_symbol": "BLCO",
+      "name": "Bausch + Lomb Corporation Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 13396706.32,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=13396706 < 15000000"
+    },
+    {
+      "symbol": "BWLP",
+      "yahoo_symbol": "BWLP",
+      "name": "BW LPG Limited Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 12903211.31,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=12903211 < 15000000"
+    },
+    {
+      "symbol": "CAAP",
+      "yahoo_symbol": "CAAP",
+      "name": "Corporacion America Airports SA Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 6373894.97,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=6373895 < 15000000"
     },
     {
       "symbol": "DOO",
       "yahoo_symbol": "DOO",
       "name": "BRP Inc. - Common Subordinate Voting Shares",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 9488177.19,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 13533276.4,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=13533276 < 15000000"
     },
     {
       "symbol": "EE",
       "yahoo_symbol": "EE",
       "name": "Excelerate Energy, Inc. Class A Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 13309473.23,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 13608246.9,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=13608247 < 15000000"
     },
     {
       "symbol": "ENLT",
       "yahoo_symbol": "ENLT",
       "name": "Enlight Renewable Energy Ltd. - Ordinary Shares",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 12377478.84,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 12611589.04,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=12611589 < 15000000"
     },
     {
-      "symbol": "FG",
-      "yahoo_symbol": "FG",
-      "name": "F&G Annuities & Life, Inc. Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 14505762.89,
-      "valid_days": 43
+      "symbol": "FIZZ",
+      "yahoo_symbol": "FIZZ",
+      "name": "National Beverage Corp. - Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 12449591.95,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=12449592 < 15000000"
     },
     {
       "symbol": "GEF.B",
       "yahoo_symbol": "GEF-B",
       "name": "Greif, Inc. Corporation Class B Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 10203317.79,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 9129760.08,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=9129760 < 15000000"
+    },
+    {
+      "symbol": "IFS",
+      "yahoo_symbol": "IFS",
+      "name": "Intercorp Financial Services Inc. Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 10982940.8,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=10982941 < 15000000"
+    },
+    {
+      "symbol": "LBTYB",
+      "yahoo_symbol": "LBTYB",
+      "name": "Liberty Global Ltd. - Class B Common Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 88694.2,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=88694 < 15000000"
+    },
+    {
+      "symbol": "LEN.B",
+      "yahoo_symbol": "LEN-B",
+      "name": "Lennar Corporation Class B",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 8756507.01,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=8756507 < 15000000"
+    },
+    {
+      "symbol": "MAAS",
+      "yahoo_symbol": "MAAS",
+      "name": "Maase Inc. - Class A Ordinary Shares",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 807606.63,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=807607 < 15000000"
+    },
+    {
+      "symbol": "MOG.B",
+      "yahoo_symbol": "MOG-B",
+      "name": "Moog Inc. Class B Common Stock",
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 48170.03,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=48170 < 15000000"
     },
     {
       "symbol": "NNI",
       "yahoo_symbol": "NNI",
       "name": "Nelnet, Inc. Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 14620621.77,
-      "valid_days": 43
-    },
-    {
-      "symbol": "PINC",
-      "yahoo_symbol": "PINC",
-      "name": "PGIM Securitized Income ETF",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 17589.09,
-      "valid_days": 43
-    },
-    {
-      "symbol": "PRK",
-      "yahoo_symbol": "PRK",
-      "name": "Park National Corporation Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 14966038.18,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 13066600.15,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=13066600 < 15000000"
     },
     {
       "symbol": "PSO",
       "yahoo_symbol": "PSO",
       "name": "Pearson, Plc Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 11723264.69,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 12909824.67,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=12909825 < 15000000"
     },
     {
       "symbol": "RUSHB",
       "yahoo_symbol": "RUSHB",
       "name": "Rush Enterprises, Inc. - Class B Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 4932803.66,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 5185549.3,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=5185549 < 15000000"
     },
     {
       "symbol": "TAP.A",
       "yahoo_symbol": "TAP-A",
       "name": "Molson Coors Beverage Company Class A Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 45134.3,
-      "valid_days": 42
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 28682.2,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=28682 < 15000000"
     },
     {
       "symbol": "TFSL",
       "yahoo_symbol": "TFSL",
       "name": "TFS Financial Corporation - Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 12256370.7,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 14254007.49,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=14254007 < 15000000"
     },
     {
       "symbol": "TGS",
       "yahoo_symbol": "TGS",
       "name": "Transportadora de Gas del Sur SA TGS Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 6037178.45,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 5852045.17,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=5852045 < 15000000"
     },
     {
       "symbol": "TXR",
       "yahoo_symbol": "TXR",
       "name": "Torex Resources Inc. Common Shares",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 2605876.67,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 3487954.01,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=3487954 < 15000000"
     },
     {
       "symbol": "UHAL",
       "yahoo_symbol": "UHAL",
       "name": "U-Haul Holding Company Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 8449952.66,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 8774043.97,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=8774044 < 15000000"
     },
     {
       "symbol": "WFG",
       "yahoo_symbol": "WFG",
       "name": "West Fraser Timber Co. Ltd Common stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 11223658.24,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 10868307.51,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=10868308 < 15000000"
     },
     {
       "symbol": "WSO.B",
       "yahoo_symbol": "WSO-B",
       "name": "Watsco, Inc. Class B Common Stock",
-      "reason": "avg_dollar_volume_30d_below_15m_usd",
-      "avg_dollar_volume_30d_usd": 7091.57,
-      "valid_days": 43
+      "reason": "avg_dollar_volume_below_15m",
+      "avg_dollar_volume_30d_usd": 19274.8,
+      "valid_days": 30,
+      "last_bar_date": "2026-12-11",
+      "detail": "adv30d=19275 < 15000000"
+    },
+    {
+      "symbol": "OGN",
+      "yahoo_symbol": "OGN",
+      "name": "Organon & Co. Common Stock ",
+      "reason": "insufficient_bars",
+      "avg_dollar_volume_30d_usd": 34530633.56,
+      "valid_days": 1,
+      "last_bar_date": "2026-12-10",
+      "detail": "valid_days=1 < 15"
     }
   ]
 }
