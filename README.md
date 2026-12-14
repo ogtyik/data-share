@@ -44,12 +44,24 @@ aggregate 汇总 → 手动排除生效 → 缺失两轮确认 → 写 us_symbol
 | `stale_bars` | 最后一根 bar 超过 7 天 | 不一定（停牌/退市） |
 | `insufficient_bars` | 窗口内有效 bar < 15 根 | 不一定（新上市/长期停牌） |
 | `download_missing_confirmed` | 连续 2 轮取不到 K 线 | 不一定（可能只是限流） |
-| `manual_exclusion` | 在 `config/exclude_symbols.txt` | 人为决定 |
+| `manual_exclusion` | 在 `config/exclude_symbols.txt` | 人为决定，**优先级最高** |
 | `quote_missing` | 市值/价格取到空 | **否，是取数问题** |
 | `quote_error` | 取数抛异常 | **否，是取数问题** |
 
 `quote_missing` / `quote_error` 不计入「不合格」，它们是质量闸的输入；而且**不会被写成排除**——
 取不到行情的档我们连它多大都不知道，一律进 `pending_missing.json` 的 `quote_pending`，下轮重取。
+
+**一个标的在排除清单里只出现一次。** 命中 `manual_exclusion` 的标的会顶掉它原本的流动性行，
+也不进 pending（手动排除本来就该立即生效，不必等两轮确认），原 reason 记在 `detail` 里：
+
+```
+"symbol": "RUSHB", "reason": "manual_exclusion",
+"detail": "in config/exclude_symbols.txt (override: avg_dollar_volume_below_15m)"
+```
+
+这条规则不是洁癖：`counts` 是按 reason 分桶求和的，同一档算两遍就会让
+`tradeable + excluded + pending == gate_kept` 对不上，整轮月更直接失败。
+`run_aggregate` 里另有一道防呆，发现重复行会指名道姓报 `排除清单里同一标的出现多次`。
 
 ## 失败即失败（不产出新池子）
 

@@ -493,13 +493,36 @@ def run_aggregate(args, cfg: dict) -> dict:
                                               'market_cap', 'price', 'status', 'decision', 'detail'])
     all_decisions.to_csv(out_dir / DECISIONS_FILENAME, index=False, encoding='utf-8')
 
-    # ---- 手动排除真正生效 ----
+    # ---- 手动排除真正生效（优先级最高）----
+    # 一个标的只能出现在排除清单里一次：命中手动排除的，就不再保留它的流动性行、
+    # 也不进 pending（手动排除本来就该立即生效，没必要等两轮确认）。
+    # 否则 counts 会把同一档算两遍，assert_funnel 的
+    # tradeable + excluded + pending == gate_kept 立刻对不上。
     manual = load_manual_exclusions(manual_exclude_path)
     manual_hit = sorted({s for s in gate_kept if s.upper() in manual or s.upper().replace('.', '-') in manual})
+    manual_set = set(manual_hit)
+    superseded: dict[str, list[str]] = {}
+    pending_hit_set: set[str] = set()
+    if manual_set:
+        for r in rows:
+            if r.get('symbol') in manual_set:
+                superseded.setdefault(r['symbol'], []).append(str(r.get('reason', '')))
+        rows = [r for r in rows if r.get('symbol') not in manual_set]
+        pending_hit_set = set(missing_symbols) & manual_set
+        missing_symbols = {s for s in missing_symbols if s not in manual_set}
+        if pending_hit_set:
+            base.append_log(str(workspace_dir / 'results' / 'aggregate_manual.log'),
+                            f'MANUAL_OVERRIDE_PENDING {sorted(pending_hit_set)}')
     for s in manual_hit:
+        bits = sorted(set(superseded.get(s, [])))
+        if s in pending_hit_set:
+            bits.append('download_missing_pending')
+        detail = 'in config/exclude_symbols.txt'
+        if bits:
+            detail += f' (override: {", ".join(bits)})'
         rows.append({'symbol': s, 'yahoo_symbol': base.yahoo_symbol(s), 'name': '', 'reason': base.REASON_MANUAL,
                      'avg_dollar_volume_30d_usd': None, 'valid_days': 0, 'last_bar_date': '',
-                     'detail': 'in config/exclude_symbols.txt'})
+                     'detail': detail})
 
     # ---- 缺失两轮确认 ----
     confirm_runs = int(cfg['universe']['missing']['confirm_runs'])
@@ -540,6 +563,15 @@ def run_aggregate(args, cfg: dict) -> dict:
         'pending': new_pending,
         'quote_pending': sorted(quote_pending),
     })
+
+    # 防呆：一个标的在排除清单里只能出现一次，否则 counts 双算、漏斗必炸。
+    # 与其让 assert_funnel 报一句看不懂的等式，不如在这里指名道姓。
+    dup_counter: dict[str, int] = {}
+    for row in rows:
+        dup_counter[row['symbol']] = dup_counter.get(row['symbol'], 0) + 1
+    dupes = {k: v for k, v in dup_counter.items() if v > 1}
+    if dupes:
+        raise RuntimeError(f'排除清单里同一标的出现多次（会让漏斗双算）: {dict(sorted(dupes.items())[:10])}')
 
     rows.sort(key=lambda row: (row.get('reason', ''), row.get('symbol', '')))
     excluded_all = {row['symbol'] for row in rows}

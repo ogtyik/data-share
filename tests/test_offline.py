@@ -434,6 +434,54 @@ class EndToEndTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self._run_shard(2, strict)
 
+    def test_manual_overrides_liquidity_and_pending(self):
+        """手动排除命中「已被流动性剔」或「已在 download pending」的标的时不得双算。
+
+        ILLQ 本来会写成 avg_dollar_volume_below_15m；GONE 本来会进 download pending。
+        两者都在 config/exclude_symbols.txt 里 → 只留 manual 一条，漏斗等式必须成立。
+        """
+        (self.root / "config" / "exclude_symbols.txt").write_text("# manual\nILLQ\nGONE\n", encoding="utf-8")
+        self._prepare()
+        for idx in (1, 2):
+            self._run_shard(idx)
+
+        out = self._aggregate()
+        counts = out["manifest"]["counts"]
+        base.assert_funnel(counts)  # 修前这里会炸：tradeable(2)+excluded(3)+pending(1) != kept(4)
+        self.assertEqual(counts[base.REASON_MANUAL], 2)          # ILLQ + GONE
+        self.assertEqual(counts[base.REASON_SMALLCAP], 0)        # ILLQ 改记 manual，不再叠加
+        self.assertEqual(counts["download_missing_pending"], 0)  # GONE 立即生效，不等两轮
+        self.assertEqual(counts["tradeable"], 2)                 # AAPL + IBM
+
+        excl = json.loads(
+            (self.root / "data" / "universe" / "monthly_excluded_symbols.json").read_text(encoding="utf-8"))
+        symbols = [r["symbol"] for r in excl["rows"]]
+        self.assertEqual(sorted(symbols), ["GONE", "ILLQ", "NEWCO", "STALE"])  # 每档只有一行
+        self.assertEqual(len(symbols), len(set(symbols)))
+        by_sym = {r["symbol"]: r["reason"] for r in excl["rows"]}
+        self.assertEqual(by_sym["ILLQ"], base.REASON_MANUAL)          # 手动顶掉流动性
+        self.assertEqual(by_sym["GONE"], base.REASON_MANUAL)          # 手动顶掉 pending
+        self.assertEqual(by_sym["STALE"], base.REASON_STALE)          # 其余不受影响
+        self.assertEqual(by_sym["NEWCO"], base.REASON_INSUFFICIENT)
+        detail = {r["symbol"]: r["detail"] for r in excl["rows"]}
+        self.assertIn("override", detail["ILLQ"])
+        self.assertIn(base.REASON_SMALLCAP, detail["ILLQ"])
+        self.assertIn("override", detail["GONE"])
+
+        txt = (self.root / "data" / "universe" / "monthly_excluded_symbols.txt").read_text(encoding="utf-8").split()
+        self.assertEqual(sorted(txt), ["GONE", "ILLQ", "NEWCO", "STALE"])
+
+        pool = pd.read_csv(self.root / "data" / "universe" / "us_symbols.csv")
+        self.assertEqual(set(pool["Symbol"]), {"AAPL", "IBM"})
+
+        # 再跑一轮：手动排除不会因为「两轮确认」被改记成 download_missing_confirmed
+        out2 = self._aggregate()
+        c2 = out2["manifest"]["counts"]
+        base.assert_funnel(c2)
+        self.assertEqual(c2[base.REASON_MANUAL], 2)
+        self.assertEqual(c2[base.REASON_MISSING_CONFIRMED], 0)
+        self.assertEqual(c2["tradeable"], 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
