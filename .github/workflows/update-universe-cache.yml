@@ -14,9 +14,9 @@ on:
         default: '4'
         type: string
       max_parallel:
-        description: 'Matrix 最大並行數（建議 2-4）'
+        description: 'Matrix 最大並行數（建議 2；4 個 shard 同時打 Yahoo 會撞 IP 限流）'
         required: false
-        default: '4'
+        default: '2'
         type: string
   schedule:
     - cron: '0 2 1 * *'
@@ -48,6 +48,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      # 只跑本功能自己的离线自测。仓内 tests/ 还有历史遗留用例（需 pytest/akshare，
+      # 且引用本仓不存在的 build_report 函数），全量 discover 会连带把它们跑挂。
+      - name: Offline self-checks
+        run: python -m unittest discover -s tests -p "test_offline.py" -v
+
       - name: Prepare monthly universe workspace
         id: prepare
         shell: bash
@@ -61,6 +66,7 @@ jobs:
           fi
           python scripts/update_symbol_universe.py \
             --mode prepare \
+            --config config/universe.yaml \
             --workspace-dir "$WORKSPACE_DIR" \
             --skip-if-fresh-days 25 \
             --shard-count "$SHARD_COUNT" \
@@ -91,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJson(github.event.inputs.max_parallel || '4') }}
+      max-parallel: ${{ fromJson(github.event.inputs.max_parallel || '2') }}
       matrix:
         include: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
@@ -121,6 +127,7 @@ jobs:
           set -euo pipefail
           python scripts/update_symbol_universe.py \
             --mode shard \
+            --config config/universe.yaml \
             --workspace-dir .tmp/universe_update \
             --shard-index ${{ matrix.shard_index }}
 
