@@ -1,3 +1,10 @@
-yfinance
-pandas
-numpy
+# 运行依赖（CI 与本地必须一致：workflow 用 pip install -r requirements.txt）
+#
+# 2026-12-14：PyYAML 是读 config/universe.yaml 的硬依赖。
+# 仓里若缺这一行，prepare 会在 load_config() 抛 ModuleNotFoundError，整轮月更失败。
+# 版本区间取「已跑通过的那一版」：yfinance 0.2.66 + pandas 2.3.3 + numpy 2.4.6。
+# pandas 3.x / yfinance 1.x 未在本仓验证过，先不放开上限。
+yfinance>=0.2.50,<0.3
+pandas>=2.0,<3
+numpy>=1.26,<3
+PyYAML>=6,<7

@@ -48,6 +48,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      # 缺依赖就别等跑到 prepare 才报 ModuleNotFoundError：这里 5 秒内炸，报错里带版本。
+      - name: Verify runtime deps
+        run: |
+          python -c "import yaml, pandas, numpy; print('deps ok:', 'PyYAML='+yaml.__version__, 'pandas='+pandas.__version__, 'numpy='+numpy.__version__)"
+          python -c "import yfinance; print('yfinance', yfinance.__version__)"
+
       # 只跑本功能自己的离线自测。仓内 tests/ 还有历史遗留用例（需 pytest/akshare，
       # 且引用本仓不存在的 build_report 函数），全量 discover 会连带把它们跑挂。
       - name: Offline self-checks
@@ -115,6 +121,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      # 缺依赖就别等跑到 prepare 才报 ModuleNotFoundError：这里 5 秒内炸，报错里带版本。
+      - name: Verify runtime deps
+        run: |
+          python -c "import yaml, pandas, numpy; print('deps ok:', 'PyYAML='+yaml.__version__, 'pandas='+pandas.__version__, 'numpy='+numpy.__version__)"
+          python -c "import yfinance; print('yfinance', yfinance.__version__)"
+
       - name: Download prepare workspace
         uses: actions/download-artifact@v4
         with:
@@ -158,6 +170,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+
+      # 缺依赖就别等跑到 prepare 才报 ModuleNotFoundError：这里 5 秒内炸，报错里带版本。
+      - name: Verify runtime deps
+        run: |
+          python -c "import yaml, pandas, numpy; print('deps ok:', 'PyYAML='+yaml.__version__, 'pandas='+pandas.__version__, 'numpy='+numpy.__version__)"
+          python -c "import yfinance; print('yfinance', yfinance.__version__)"
 
       - name: Download prepare workspace
         uses: actions/download-artifact@v4

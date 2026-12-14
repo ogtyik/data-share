@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import copy
 import math
 import random
 import signal
@@ -101,15 +102,27 @@ def _deep_merge(base: dict, override: dict) -> dict:
 
 
 def load_config(path: str | Path | None = None) -> dict:
-    """读 config/universe.yaml，缺省字段用 DEFAULT_CONFIG 补齐。"""
-    cfg = DEFAULT_CONFIG
-    if path:
-        p = Path(path)
-        if p.exists():
-            import yaml  # 只有真读配置时才需要
-            payload = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-            cfg = _deep_merge(DEFAULT_CONFIG, payload)
-    return cfg
+    """读 config/universe.yaml，缺省字段用 DEFAULT_CONFIG 补齐。
+
+    三条硬规矩（2026-12-14 修）：
+    - 给了路径但文件不存在 → 直接炸，不静默套用默认值（否则 --config 指错就是静默改口径）；
+    - PyYAML 没装 → 给出可执行的报错，而不是裸 ModuleNotFoundError；
+    - 返回值永远是深拷贝，调用方改 cfg 不会污染 DEFAULT_CONFIG。
+    """
+    if not path:
+        return copy.deepcopy(DEFAULT_CONFIG)
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f'config 文件不存在: {p}')
+    try:
+        import yaml
+    except ModuleNotFoundError as exc:  # pragma: no cover - 只在缺依赖时走到
+        raise RuntimeError(
+            f'读 {p.name} 需要 PyYAML，但当前环境没有安装（{exc}）。'
+            f'请确认 requirements.txt 里含 `PyYAML>=6,<7` 并重新 pip install -r requirements.txt'
+        ) from None
+    payload = yaml.safe_load(p.read_text(encoding='utf-8')) or {}
+    return _deep_merge(copy.deepcopy(DEFAULT_CONFIG), payload)
 
 
 def cfg_get(cfg: dict, *keys, default=None):

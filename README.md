@@ -121,6 +121,12 @@ python scripts/update_symbol_universe.py --mode full --max-symbols 200
 
 `--skip-if-fresh-days 25` 是 CI 用的新鲜度跳过；本地调试加 `--force-refresh`。
 
+**依赖别手写**：`requirements.txt` 里 `PyYAML` 是硬依赖（读 `config/universe.yaml` 用）。
+2026-12-14 那次事故就是仓里的 requirements 还是老的 `yfinance/pandas/numpy` 三行，
+prepare 跑到 `load_config()` 才抛 `ModuleNotFoundError: No module named 'yaml'`，前面全白跑。
+现在两处兜住：workflow 装完依赖先跑一步 `Verify runtime deps`（缺了 5 秒内红，报错带版本）；
+自测里 `test_requirements_include_pyyaml` / `test_repo_config_parses_with_pyyaml` 也会先炸。
+
 ## 下游怎么用
 
 - 只读 `data/universe/us_symbols.csv`（列：`Symbol,yahoo_symbol,name,etf,test_issue,source`）

@@ -185,6 +185,58 @@ class PureLogicTests(unittest.TestCase):
         self.assertEqual(stats2["etf_excluded"], 0)
 
 
+class ConfigContractTests(unittest.TestCase):
+    """仓里的 config/universe.yaml 与 requirements.txt 必须真的能用。
+
+    2026-12-14 事故：仓里 requirements.txt 是老的（yfinance/pandas/numpy，没有 PyYAML），
+    prepare 跑到 load_config() 才炸 ModuleNotFoundError，前面所有步骤都白跑。
+    这一组用例就是把这种「依赖缺一行」提前到 10 秒内的自测里。
+    """
+
+    def test_repo_config_parses_with_pyyaml(self):
+        path = ROOT / "config" / "universe.yaml"
+        self.assertTrue(path.exists(), "config/universe.yaml 不存在")
+        cfg = base.load_config(path)  # 缺 PyYAML 会抛 RuntimeError（带安装提示）
+        self.assertFalse(cfg["universe"]["etf"]["include"])
+        self.assertEqual(cfg["universe"]["market"]["min_market_cap_usd"], 3_000_000_000)
+        self.assertEqual(cfg["universe"]["market"]["min_price_usd"], 12.0)
+        self.assertEqual(cfg["universe"]["liquidity"]["min_avg_dollar_volume_30d_usd"], 15_000_000)
+        self.assertEqual(cfg["universe"]["shards"]["count"], 4)
+
+    def test_repo_config_has_no_unknown_keys(self):
+        import yaml
+
+        raw = yaml.safe_load((ROOT / "config" / "universe.yaml").read_text(encoding="utf-8")) or {}
+
+        def walk(node, ref, path=""):
+            for k, v in (node or {}).items():
+                here = f"{path}.{k}" if path else k
+                self.assertIn(k, ref, f"config/universe.yaml 里的 {here} 在默认配置里不存在（拼错就会静默失效）")
+                if isinstance(v, dict):
+                    walk(v, ref[k], here)
+
+        walk(raw, base.DEFAULT_CONFIG)
+
+    def test_missing_config_path_raises(self):
+        with self.assertRaises(FileNotFoundError):
+            base.load_config(ROOT / "config" / "does-not-exist.yaml")
+
+    def test_load_config_does_not_share_state(self):
+        a = base.load_config(None)
+        a["universe"]["quality"]["quote_retries"] = 99
+        b = base.load_config(None)
+        self.assertNotEqual(b["universe"]["quality"]["quote_retries"], 99)
+
+    def test_requirements_include_pyyaml(self):
+        req = ROOT / "requirements.txt"
+        self.assertTrue(req.exists(), "requirements.txt 不存在")
+        deps = [ln.strip().lower() for ln in req.read_text(encoding="utf-8").splitlines()
+                if ln.strip() and not ln.strip().startswith("#")]
+        self.assertTrue(any(d.startswith("pyyaml") for d in deps), f"requirements.txt 缺 PyYAML：{deps}")
+        for need in ("yfinance", "pandas", "numpy"):
+            self.assertTrue(any(d.startswith(need) for d in deps), f"requirements.txt 缺 {need}：{deps}")
+
+
 class QuoteFetchTests(unittest.TestCase):
     def setUp(self):
         self.cfg = base.load_config(None)
