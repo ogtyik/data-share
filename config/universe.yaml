@@ -1,0 +1,43 @@
+# 美股股票池口径（唯一真源：ogtyik/data-share）
+#
+# 所有下游扫描器（us-all-scanner 的六个引擎）共用本仓产出的 data/universe/us_symbols.csv，
+# 不要在扫描器侧再改口径；要调门槛就改这里，然后手动 workflow_dispatch 跑一轮。
+#
+# 改完必须看 manifest.json 的 counts 漏斗：任何一段对不上，aggregate 会直接失败。
+
+universe:
+  etf:
+    # false = 只要正股，ETF 在 prepare 阶段就剔除（省掉 ~55% 的无用取数）
+    # true  = 保留 ETF；ETF 通常没有 marketCap，故 skip_market_cap_for_etf 让它只过价格与流动性门槛
+    include: false
+    skip_market_cap_for_etf: true
+
+  market:
+    min_market_cap_usd: 3000000000   # 30 亿美元
+    min_price_usd: 12.0              # 12 美元
+
+  liquidity:
+    min_avg_dollar_volume_30d_usd: 15000000   # 1500 万美元（30 个有效交易日均额）
+    window_days: 30                            # 回溯窗口（bar 根数）
+    min_valid_days: 15                         # 窗口内至少这么多根有效 OHLC，避免新上市/长期停牌被误判
+    max_bar_age_days: 7                        # 最后一根 bar 距今超过这么多天 → stale_bars
+
+  quality:
+    min_quote_success_rate: 0.98   # 单个 shard 的取数成功率下限，低于则整轮失败
+    max_missing_ratio: 0.05        # 单个 shard 的 K 线缺失比例上限，超过则整轮失败
+    quote_retries: 3               # 并发阶段的最大重试次数（每轮之间按 quote_backoff_s 退避）
+    quote_concurrency: 4           # 单 shard 的取数并发；4 个 shard 同时跑时总量别超过 ~8
+    quote_backoff_s: [5, 20, 60]   # 每轮重试前的休眠秒数；Yahoo 按 IP 限流，退避比加并发有用
+    quote_rescue_attempts: 2       # 并发+退避仍失败的档，改用单线程慢速重扫的轮数
+    quote_rescue_pause_s: 0.8      # 慢速重扫每档之间的间隔
+    quote_batch: 50                # 保留字段（并发实现后不再按批切）
+    bars_batch: 80                 # K 线批量下载每批档数
+    bars_hard_timeout_s: 45        # 单批硬超时（整批预算）
+    bars_inner_timeout_s: 15       # 传给 yfinance 的单请求超时
+
+  missing:
+    confirm_runs: 2   # 连续 N 轮取不到数据才判为 download_missing_confirmed；否则留在 pending，不进排除清单
+
+  shards:
+    count: 4
+    assignment: round_robin   # round_robin = 交错分配（避免某个 shard 独占某交易所的大市值股）
